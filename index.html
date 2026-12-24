@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read-only MCP Server</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f40;--teal:#086960;--line:#cbd9d7;--pale:#e2f4ec;--rust:#8b3919}
+body{margin:0;color:var(--ink);background:#f8f7f0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:0 auto 34px}
+header,footer,.row,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,4vw,47px);letter-spacing:-.043em;line-height:1.13;margin:22px 0 10px}
+h2{font-size:1.15rem;line-height:1.3}
+small{font-size:14px;color:#46606a}
+.label{font:700 13px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+button,a{font:inherit;font-weight:650;color:var(--teal)}
+button{cursor:pointer;background:white;border-radius:10px;border:1px solid #b6cbc7;padding:9px 13px;min-height:44px;font-size:15px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover{box-shadow:0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid #c45516;outline-offset:3px}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px;margin-top:24px}
+nav{display:grid;gap:6px;align-content:start}
+nav button{text-align:left;display:flex;gap:12px;align-items:center}
+nav b{white-space:nowrap;flex:none;font:600 13px monospace;opacity:.85}
+section{min-width:0}
+.trace{border-radius:18px;background:var(--ink);padding:24px;color:white}
+.trace .label{color:#8ce4cf}
+.trace h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;margin:8px 0 18px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.step{padding:12px;background:#22495e;border-radius:10px;min-height:88px;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.step strong{font-size:16px;line-height:1.3}
+.step span{font-size:13px;color:#d4e4ee}
+.pass{background:#a5e9d4;color:#103e3e}
+.stop{background:#ffcf94;color:#502708}
+.pass span,.stop span{color:inherit}
+.path i{font:700 24px system-ui;color:#b1ccce}
+.note{margin:14px 0;padding:14px 16px;background:var(--pale);border-left:4px solid var(--teal);border-radius:0 10px 10px 0}
+.note.warn{background:#ffeed9;border-color:var(--rust)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:16px;background:white;border:1px solid var(--line);border-radius:14px;min-width:0}
+pre,code{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:12px 0 0}
+.answer{margin-top:12px;font-size:17px;font-weight:650;white-space:pre-line;overflow-wrap:anywhere}
+details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:650}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+#intro{max-width:86ch}
+#run{margin-top:14px;display:block}
+#run code{display:inline-block;background:#e6eeed;padding:4px 8px;border-radius:6px;margin-top:4px}
+@media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}nav{display:flex;flex-wrap:wrap}nav button{padding:8px 10px;gap:7px;font-size:14px}}
+@media(max-width:650px){body{font-size:15px}.path,.pair{grid-template-columns:1fr}.path{gap:4px}.path i{display:none}.step{flex-direction:row;align-items:center;justify-content:space-between;min-height:52px;padding:10px}.step strong{text-align:right;font-size:15px}.trace{padding:16px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:13px;padding:6px;overflow-wrap:anywhere;line-height:1.24}nav b{font-size:11px}.label{font-size:11px}header{padding:12px 0}.layout{margin-top:16px}h1{margin-top:16px}.box{padding:14px}}
+</style></head>
+<body><main>
+<header><span class="label">05 / MCP · stdio</span><div class="switch"><button id="en" lang="en">EN</button><button id="de" lang="de">DE</button></div></header>
+<h1>Read-only MCP Server</h1>
+<p id="intro"></p>
+<div class="layout">
+<nav id="menu"></nav>
+<section aria-live="polite">
+<div class="trace">
+<div class="row"><span id="counter" class="label"></span><span id="badge" class="label"></span></div>
+<h2 id="title"></h2>
+<div class="path">
+<div class="step"><span id="caller"></span><strong id="tool"></strong></div><i aria-hidden="true">→</i>
+<div class="step" id="gate"><span id="check"></span><strong id="route"></strong></div><i aria-hidden="true">→</i>
+<div class="step" id="end"><span id="result"></span><strong id="decision"></strong></div>
+</div></div>
+<p id="explain" class="note"></p>
+<div class="pair">
+<div class="box"><h2 id="requestTitle"></h2><pre id="request"></pre></div>
+<div class="box"><h2 id="responseTitle"></h2><p class="answer" id="answer"></p>
+<details id="more"><summary id="expand"></summary><pre id="payload"></pre></details>
+</div></div>
+<small id="run"><span id="try"></span><br><code id="command"></code></small>
+</section>
+</div>
+<footer><small id="scope"></small><a id="guide"></a></footer>
+</main>
+<script id="data" type="application/json">{"tools":["search_catalog","get_software"],"cases":[{"key":"search","label":{"en":"Search by name","de":"Namenssuche"},"name":"search_catalog","arguments":{"query":"log"},"expected":"ok","explanation":{"en":"Four names contain “log”. The default limit returns only the first two IDs and names.","de":"Vier Namen enthalten „log“. Die Standardgrenze lässt nur die ersten beiden Kennungen und Namen durch."},"runs":{"en":{"request":{"name":"search_catalog","arguments":{"query":"log","lang":"en"}},"outcome":"ok","data":{"total":4,"truncated":true,"items":[{"id":"SW-101","name":"Aster Log"},{"id":"SW-102","name":"Birch Log"}]},"text":"Matches shown 2/4\nSW-101 · Aster Log\nSW-102 · Birch Log"},"de":{"request":{"name":"search_catalog","arguments":{"query":"log","lang":"de"}},"outcome":"ok","data":{"total":4,"truncated":true,"items":[{"id":"SW-101","name":"Aster Log"},{"id":"SW-102","name":"Birch Log"}]},"text":"Angezeigte Treffer 2/4\nSW-101 · Aster Log\nSW-102 · Birch Log"}}},{"key":"platform","label":{"en":"Platform filter","de":"Plattformfilter"},"name":"search_catalog","arguments":{"query":"Log","platform":"linux","limit":3},"expected":"ok","explanation":{"en":"The platform filter runs before the limit. All three Linux matches fit.","de":"Der Plattformfilter greift vor der Begrenzung. Alle drei Linux-Treffer passen."},"runs":{"en":{"request":{"name":"search_catalog","arguments":{"query":"Log","platform":"linux","limit":3,"lang":"en"}},"outcome":"ok","data":{"total":3,"truncated":false,"items":[{"id":"SW-101","name":"Aster Log"},{"id":"SW-102","name":"Birch Log"},{"id":"SW-103","name":"Cedar Log"}]},"text":"Matches shown 3/3\nSW-101 · Aster Log\nSW-102 · Birch Log\nSW-103 · Cedar Log"},"de":{"request":{"name":"search_catalog","arguments":{"query":"Log","platform":"linux","limit":3,"lang":"de"}},"outcome":"ok","data":{"total":3,"truncated":false,"items":[{"id":"SW-101","name":"Aster Log"},{"id":"SW-102","name":"Birch Log"},{"id":"SW-103","name":"Cedar Log"}]},"text":"Angezeigte Treffer 3/3\nSW-101 · Aster Log\nSW-102 · Birch Log\nSW-103 · Cedar Log"}}},{"key":"detail","label":{"en":"Look up a record","de":"Eintrag abrufen"},"name":"get_software","arguments":{"id":"SW-101"},"expected":"ok","explanation":{"en":"The lookup returns five public fields. The sample storage tag stays out of the response.","de":"Die Abfrage liefert fünf öffentliche Felder. Die interne Beispielmarkierung bleibt aus der Antwort heraus."},"runs":{"en":{"request":{"name":"get_software","arguments":{"id":"SW-101","lang":"en"}},"outcome":"ok","data":{"id":"SW-101","name":"Aster Log","version":"2.3.1","platforms":["linux","windows"],"summary":"Explore service logs"},"text":"SW-101 · Aster Log · 2.3.1 · linux, windows · Explore service logs"},"de":{"request":{"name":"get_software","arguments":{"id":"SW-101","lang":"de"}},"outcome":"ok","data":{"id":"SW-101","name":"Aster Log","version":"2.3.1","platforms":["linux","windows"],"summary":"Dienstprotokolle durchsuchen"},"text":"SW-101 · Aster Log · 2.3.1 · linux, windows · Dienstprotokolle durchsuchen"}}},{"key":"empty","label":{"en":"No matches","de":"Keine Treffer"},"name":"search_catalog","arguments":{"query":"Solar"},"expected":"ok","explanation":{"en":"An empty list is a valid search result. No record was invented.","de":"Eine leere Liste ist ein gültiges Suchergebnis. Es wird kein Eintrag erfunden."},"runs":{"en":{"request":{"name":"search_catalog","arguments":{"query":"Solar","lang":"en"}},"outcome":"ok","data":{"total":0,"truncated":false,"items":[]},"text":"No matches."},"de":{"request":{"name":"search_catalog","arguments":{"query":"Solar","lang":"de"}},"outcome":"ok","data":{"total":0,"truncated":false,"items":[]},"text":"Keine Treffer."}}},{"key":"case","label":{"en":"Case-insensitive","de":"Schreibweise"},"name":"search_catalog","arguments":{"query":"eChO"},"expected":"ok","explanation":{"en":"The search ignores letter case and returns Echo Queue.","de":"Die Suche ignoriert Groß- und Kleinschreibung und findet Echo Queue."},"runs":{"en":{"request":{"name":"search_catalog","arguments":{"query":"eChO","lang":"en"}},"outcome":"ok","data":{"total":1,"truncated":false,"items":[{"id":"SW-105","name":"Echo Queue"}]},"text":"Matches shown 1/1\nSW-105 · Echo Queue"},"de":{"request":{"name":"search_catalog","arguments":{"query":"eChO","lang":"de"}},"outcome":"ok","data":{"total":1,"truncated":false,"items":[{"id":"SW-105","name":"Echo Queue"}]},"text":"Angezeigte Treffer 1/1\nSW-105 · Echo Queue"}}},{"key":"limit","label":{"en":"One result","de":"Ein Treffer"},"name":"search_catalog","arguments":{"query":"log","limit":1},"expected":"ok","explanation":{"en":"One of four matches is shown. The total and the truncation flag preserve context.","de":"Einer von vier Treffern wird angezeigt. Die Gesamtzahl und das Kürzungsmerkmal bleiben sichtbar."},"runs":{"en":{"request":{"name":"search_catalog","arguments":{"query":"log","limit":1,"lang":"en"}},"outcome":"ok","data":{"total":4,"truncated":true,"items":[{"id":"SW-101","name":"Aster Log"}]},"text":"Matches shown 1/4\nSW-101 · Aster Log"},"de":{"request":{"name":"search_catalog","arguments":{"query":"log","limit":1,"lang":"de"}},"outcome":"ok","data":{"total":4,"truncated":true,"items":[{"id":"SW-101","name":"Aster Log"}]},"text":"Angezeigte Treffer 1/4\nSW-101 · Aster Log"}}},{"key":"missing","label":{"en":"Unknown ID","de":"Unbekannte Kennung"},"name":"get_software","arguments":{"id":"SW-999"},"expected":"not_found","explanation":{"en":"This ID is well formed, but absent. The tool reports an error instead of returning an empty record.","de":"Das Format stimmt, doch die Kennung fehlt. Das Werkzeug meldet einen Fehler und liefert keinen leeren Datensatz."},"runs":{"en":{"request":{"name":"get_software","arguments":{"id":"SW-999","lang":"en"}},"outcome":"not_found","isError":true,"text":"ID not found."},"de":{"request":{"name":"get_software","arguments":{"id":"SW-999","lang":"de"}},"outcome":"not_found","isError":true,"text":"Kennung nicht gefunden."}}},{"key":"invalid","label":{"en":"Limit exceeded","de":"Grenze überschritten"},"name":"search_catalog","arguments":{"query":"log","limit":4},"expected":"invalid","explanation":{"en":"The limit must be an integer from 1 to 3. The invalid request returns no catalog rows.","de":"Die Grenze muss eine ganze Zahl von 1 bis 3 sein. Die ungültige Anfrage liefert keine Katalogeinträge."},"runs":{"en":{"request":{"name":"search_catalog","arguments":{"query":"log","limit":4,"lang":"en"}},"outcome":"invalid","isError":true},"de":{"request":{"name":"search_catalog","arguments":{"query":"log","limit":4,"lang":"de"}},"outcome":"invalid","isError":true}}},{"key":"extra","label":{"en":"Extra field","de":"Zusatzfeld"},"name":"get_software","arguments":{"id":"SW-101","includeInternal":true},"expected":"invalid","explanation":{"en":"The strict schema rejects the entire request. A caller cannot expand the response fields.","de":"Das strikte Schema weist die ganze Anfrage zurück. Der Aufrufer kann die Antwortfelder nicht erweitern."},"runs":{"en":{"request":{"name":"get_software","arguments":{"id":"SW-101","includeInternal":true,"lang":"en"}},"outcome":"invalid","isError":true},"de":{"request":{"name":"get_software","arguments":{"id":"SW-101","includeInternal":true,"lang":"de"}},"outcome":"invalid","isError":true}}},{"key":"write","label":{"en":"Write attempt","de":"Schreibversuch"},"name":"update_software","arguments":{"id":"SW-101","version":"9.0.0"},"expected":"unknown_tool","explanation":{"en":"The server has no update tool. Dispatch stops before any catalog function runs.","de":"Der Server bietet kein Werkzeug für Änderungen an. Der Aufruf endet vor der Katalogfunktion."},"runs":{"en":{"request":{"name":"update_software","arguments":{"id":"SW-101","version":"9.0.0","lang":"en"}},"outcome":"unknown_tool","code":-32602},"de":{"request":{"name":"update_software","arguments":{"id":"SW-101","version":"9.0.0","lang":"de"}},"outcome":"unknown_tool","code":-32602}}}]}</script>
+<script>
+const el=id=>document.getElementById(id);
+const {cases,tools}=JSON.parse(el('data').textContent);
+const params=new URLSearchParams(location.search);
+let lang=params.get('lang')==='de'?'de':'en';
+let current=cases.find(c=>c.key===params.get('case'))||cases[0];
+const t=(en,de)=>lang==='en'?en:de;
+const put=(id,value)=>{el(id).textContent=value};
+const buttons=cases.map((entry,i)=>{
+  const button=document.createElement('button');
+  const number=document.createElement('b');
+  number.textContent=String(i+1).padStart(2,'0');
+  button.append(number,document.createElement('span'));
+  button.onclick=()=>{current=entry;draw(true)};
+  el('menu').append(button);
+  return button;
+});
+function draw(update){
+  if(update){
+    try{history.replaceState(null,'','?lang='+lang+'&case='+current.key)}catch{}
+  }
+  document.documentElement.lang=lang;
+  const r=current.runs[lang], ok=r.outcome==='ok', unknown=r.outcome==='unknown_tool';
+  const refused=unknown||r.outcome==='invalid';
+  for(const l of ['en','de'])el(l).setAttribute('aria-pressed',String(l===lang));
+  buttons.forEach((b,i)=>{
+    b.lastChild.textContent=cases[i].label[lang];
+    b.setAttribute('aria-pressed',String(cases[i]===current));
+  });
+  el('menu').setAttribute('aria-label',t('Examples','Beispiele'));
+  put('intro',t('Explore recorded calls to a fictional software catalog. This offline replay uses results from a local MCP client and starts no server.',
+    'Erkunde die Aufrufe für einen erfundenen Softwarekatalog. Diese Offline-Ansicht zeigt aufgezeichnete Ergebnisse eines lokalen MCP-Clients und startet keinen Server.'));
+  put('counter',t('Case ','Fall ')+(cases.indexOf(current)+1)+' / '+cases.length);
+  put('badge',t('Read-only','Nur Lesen')+' · '+tools.length+t(' tools',' Werkzeuge'));
+  put('title',current.label[lang]);
+  put('caller',t('Tool call','Aufruf'));
+  put('tool',current.name);
+  put('check',t('Validation','Prüfung'));
+  put('route',unknown?t('Unknown tool','Unbekanntes Werkzeug'):refused?t('Invalid input','Ungültige Eingabe'):t('Valid input','Gültige Eingabe'));
+  put('result',t('Result','Ergebnis'));
+  const count=r.data?.items;
+  const decision=refused?t('Rejected','Abgelehnt'):!ok?t('Not found','Nicht gefunden'):
+    count?(r.data.total===0?t('No matches','Keine Treffer'):count.length+' / '+r.data.total+t(' shown',' angezeigt')):r.data.name;
+  put('decision',decision);
+  el('gate').className=refused?'step stop':'step';
+  el('end').className=ok?'step pass':'step stop';
+  el('explain').className=ok?'note':'note warn';
+  put('explain',current.explanation[lang]);
+  put('requestTitle',t('Call parameters','Aufrufparameter'));
+  put('request',JSON.stringify(r.request,null,2));
+  put('responseTitle',t('Response summary','Antwortübersicht'));
+  put('answer',r.text||(unknown?t('Tool unavailable','Werkzeug nicht verfügbar')+' · '+r.code:t('Arguments rejected','Argumente abgelehnt')+' · isError'));
+  put('expand',t('Recorded result','Aufgezeichnetes Ergebnis'));
+  const {request,...result}=r;
+  put('payload',JSON.stringify(result,null,2));
+  put('try',t('Run locally after setup','Nach der Einrichtung lokal ausführen'));
+  put('command','node demo.mjs '+lang+' '+current.key);
+  put('scope',t('Synthetic examples · Normalized MCP results','Erfundene Beispiele · Vereinheitlichte MCP-Ergebnisse'));
+  put('guide',t('Read the guide','Anleitung lesen'));
+  el('guide').href=t('README.md','README.de.md');
+}
+for(const l of ['en','de'])el(l).onclick=()=>{lang=l;draw(true)};
+draw(false);
+</script>
+</body></html>

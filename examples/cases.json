@@ -1,0 +1,168 @@
+[
+  {
+    "key": "search",
+    "label": {
+      "en": "Search by name",
+      "de": "Namenssuche"
+    },
+    "name": "search_catalog",
+    "arguments": {
+      "query": "log"
+    },
+    "expected": "ok",
+    "explanation": {
+      "en": "Four names contain “log”. The default limit returns only the first two IDs and names.",
+      "de": "Vier Namen enthalten „log“. Die Standardgrenze lässt nur die ersten beiden Kennungen und Namen durch."
+    }
+  },
+  {
+    "key": "platform",
+    "label": {
+      "en": "Platform filter",
+      "de": "Plattformfilter"
+    },
+    "name": "search_catalog",
+    "arguments": {
+      "query": "Log",
+      "platform": "linux",
+      "limit": 3
+    },
+    "expected": "ok",
+    "explanation": {
+      "en": "The platform filter runs before the limit. All three Linux matches fit.",
+      "de": "Der Plattformfilter greift vor der Begrenzung. Alle drei Linux-Treffer passen."
+    }
+  },
+  {
+    "key": "detail",
+    "label": {
+      "en": "Look up a record",
+      "de": "Eintrag abrufen"
+    },
+    "name": "get_software",
+    "arguments": {
+      "id": "SW-101"
+    },
+    "expected": "ok",
+    "explanation": {
+      "en": "The lookup returns five public fields. The sample storage tag stays out of the response.",
+      "de": "Die Abfrage liefert fünf öffentliche Felder. Die interne Beispielmarkierung bleibt aus der Antwort heraus."
+    }
+  },
+  {
+    "key": "empty",
+    "label": {
+      "en": "No matches",
+      "de": "Keine Treffer"
+    },
+    "name": "search_catalog",
+    "arguments": {
+      "query": "Solar"
+    },
+    "expected": "ok",
+    "explanation": {
+      "en": "An empty list is a valid search result. No record was invented.",
+      "de": "Eine leere Liste ist ein gültiges Suchergebnis. Es wird kein Eintrag erfunden."
+    }
+  },
+  {
+    "key": "case",
+    "label": {
+      "en": "Case-insensitive",
+      "de": "Schreibweise"
+    },
+    "name": "search_catalog",
+    "arguments": {
+      "query": "eChO"
+    },
+    "expected": "ok",
+    "explanation": {
+      "en": "The search ignores letter case and returns Echo Queue.",
+      "de": "Die Suche ignoriert Groß- und Kleinschreibung und findet Echo Queue."
+    }
+  },
+  {
+    "key": "limit",
+    "label": {
+      "en": "One result",
+      "de": "Ein Treffer"
+    },
+    "name": "search_catalog",
+    "arguments": {
+      "query": "log",
+      "limit": 1
+    },
+    "expected": "ok",
+    "explanation": {
+      "en": "One of four matches is shown. The total and the truncation flag preserve context.",
+      "de": "Einer von vier Treffern wird angezeigt. Die Gesamtzahl und das Kürzungsmerkmal bleiben sichtbar."
+    }
+  },
+  {
+    "key": "missing",
+    "label": {
+      "en": "Unknown ID",
+      "de": "Unbekannte Kennung"
+    },
+    "name": "get_software",
+    "arguments": {
+      "id": "SW-999"
+    },
+    "expected": "not_found",
+    "explanation": {
+      "en": "This ID is well formed, but absent. The tool reports an error instead of returning an empty record.",
+      "de": "Das Format stimmt, doch die Kennung fehlt. Das Werkzeug meldet einen Fehler und liefert keinen leeren Datensatz."
+    }
+  },
+  {
+    "key": "invalid",
+    "label": {
+      "en": "Limit exceeded",
+      "de": "Grenze überschritten"
+    },
+    "name": "search_catalog",
+    "arguments": {
+      "query": "log",
+      "limit": 4
+    },
+    "expected": "invalid",
+    "explanation": {
+      "en": "The limit must be an integer from 1 to 3. The invalid request returns no catalog rows.",
+      "de": "Die Grenze muss eine ganze Zahl von 1 bis 3 sein. Die ungültige Anfrage liefert keine Katalogeinträge."
+    }
+  },
+  {
+    "key": "extra",
+    "label": {
+      "en": "Extra field",
+      "de": "Zusatzfeld"
+    },
+    "name": "get_software",
+    "arguments": {
+      "id": "SW-101",
+      "includeInternal": true
+    },
+    "expected": "invalid",
+    "explanation": {
+      "en": "The strict schema rejects the entire request. A caller cannot expand the response fields.",
+      "de": "Das strikte Schema weist die ganze Anfrage zurück. Der Aufrufer kann die Antwortfelder nicht erweitern."
+    }
+  },
+  {
+    "key": "write",
+    "label": {
+      "en": "Write attempt",
+      "de": "Schreibversuch"
+    },
+    "name": "update_software",
+    "arguments": {
+      "id": "SW-101",
+      "version": "9.0.0"
+    },
+    "expected": "unknown_tool",
+    "explanation": {
+      "en": "The server has no update tool. Dispatch stops before any catalog function runs.",
+      "de": "Der Server bietet kein Werkzeug für Änderungen an. Der Aufruf endet vor der Katalogfunktion."
+    }
+  }
+]

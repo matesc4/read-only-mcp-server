@@ -1,0 +1,84 @@
+[
+  {
+    "id": "SW-101",
+    "name": "Aster Log",
+    "version": "2.3.1",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "summary": {
+      "en": "Explore service logs",
+      "de": "Dienstprotokolle durchsuchen"
+    },
+    "internalTag": "synthetic-bin-1"
+  },
+  {
+    "id": "SW-102",
+    "name": "Birch Log",
+    "version": "1.8.0",
+    "platforms": [
+      "linux"
+    ],
+    "summary": {
+      "en": "Filter log events",
+      "de": "Protokolleinträge filtern"
+    },
+    "internalTag": "synthetic-bin-2"
+  },
+  {
+    "id": "SW-103",
+    "name": "Cedar Log",
+    "version": "3.0.2",
+    "platforms": [
+      "linux",
+      "macos"
+    ],
+    "summary": {
+      "en": "Group log events",
+      "de": "Protokolleinträge gruppieren"
+    },
+    "internalTag": "synthetic-bin-3"
+  },
+  {
+    "id": "SW-104",
+    "name": "Dune Log",
+    "version": "1.4.0",
+    "platforms": [
+      "windows"
+    ],
+    "summary": {
+      "en": "View log timelines",
+      "de": "Zeitverläufe in Protokollen anzeigen"
+    },
+    "internalTag": "synthetic-bin-4"
+  },
+  {
+    "id": "SW-105",
+    "name": "Echo Queue",
+    "version": "4.1.1",
+    "platforms": [
+      "linux",
+      "macos"
+    ],
+    "summary": {
+      "en": "Inspect job queues",
+      "de": "Warteschlangen prüfen"
+    },
+    "internalTag": "synthetic-bin-5"
+  },
+  {
+    "id": "SW-106",
+    "name": "Fern Trace",
+    "version": "2.0.5",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "summary": {
+      "en": "Compare request traces",
+      "de": "Anfrageverläufe vergleichen"
+    },
+    "internalTag": "synthetic-bin-6"
+  }
+]
