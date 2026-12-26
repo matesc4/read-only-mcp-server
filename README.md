@@ -97,3 +97,7 @@ The [catalog tests](test/catalog.test.mjs) cover filtering, bounds, projections 
 The [catalog module](catalog.mjs) reads [one fixed file](catalog.json) at startup. Neither tool accepts a file path, URL, command or update. The handlers explicitly select return fields. The fictional `internalTag` is visible in the source file and omitted from responses. It is not secret. The read-only hint describes behavior. The registered handlers enforce it within this example. This project provides no operating-system sandbox, authentication, remote endpoint or production access policy.
 
 The [official MCP SDK](https://github.com/modelcontextprotocol/typescript-sdk) and [Zod](https://zod.dev/) are installed from the lockfile. No third-party source is bundled.
+
+## Related lab
+
+[Four read operations for a simulated monitoring service](https://github.com/matesc4/github-showcase/blob/main/operations/controls/README.md). A separate offline policy check covers role restrictions and data selection before a tool returns a result.

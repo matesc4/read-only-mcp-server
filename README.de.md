@@ -97,3 +97,7 @@ Die [Katalogtests](test/catalog.test.mjs) prüfen Filter, Grenzen, Feldauswahl u
 Das [Katalogmodul](catalog.mjs) liest beim Start [eine fest vorgegebene Datei](catalog.json). Beide Werkzeuge schließen Dateipfade, URLs, Befehle und Änderungen als Eingaben aus. Die Funktionen wählen die Antwortfelder ausdrücklich aus. Die erfundene Markierung `internalTag` ist in der Quelldatei sichtbar und fehlt in den Antworten. Sie ist kein Geheimnis. Der Lesehinweis beschreibt das Verhalten. Die registrierten Funktionen setzen es in diesem Beispiel um. Eine Betriebssystem-Sandbox, Authentifizierung, ein Netzwerkdienst und produktive Zugriffsrichtlinien liegen außerhalb des Projekts.
 
 Das [offizielle MCP SDK](https://github.com/modelcontextprotocol/typescript-sdk) und [Zod](https://zod.dev/) werden anhand der Lockdatei installiert. Fremder Quellcode wird nicht mitgeliefert.
+
+## Ergänzende Arbeitsprobe
+
+[Vier Leseabfragen für einen simulierten Monitoring-Dienst](https://github.com/matesc4/github-showcase/blob/main/operations/controls/README.de.md). Eine separate Offline-Übung prüft Rollen und die Auswahl der Daten vor der Rückgabe eines Werkzeugergebnisses.
