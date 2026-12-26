@@ -83,7 +83,7 @@ const el=id=>document.getElementById(id);
 const {cases,tools}=JSON.parse(el('data').textContent);
 const params=new URLSearchParams(location.search);
 let lang=params.get('lang')==='de'?'de':'en';
-let current=cases.find(c=>c.key===params.get('case'))||cases[0];
+let current=cases.find(c=>c.key===params.get('case'))||cases.find(c=>c.key==='write');
 const t=(en,de)=>lang==='en'?en:de;
 const put=(id,value)=>{el(id).textContent=value};
 const buttons=cases.map((entry,i)=>{
@@ -108,8 +108,8 @@ function draw(update){
     b.setAttribute('aria-pressed',String(cases[i]===current));
   });
   el('menu').setAttribute('aria-label',t('Examples','Beispiele'));
-  put('intro',t('Explore recorded calls to a fictional software catalog. This offline replay uses results from a local MCP client and starts no server.',
-    'Erkunde die Aufrufe für einen erfundenen Softwarekatalog. Diese Offline-Ansicht zeigt aufgezeichnete Ergebnisse eines lokalen MCP-Clients und startet keinen Server.'));
+  put('intro',t('What happens when a client calls an unlisted update tool? This offline view replays saved SDK results. No server starts.',
+    'Was passiert beim Aufruf eines nicht angebotenen Schreibwerkzeugs? Die Offline-Ansicht zeigt gespeicherte SDK-Ergebnisse und startet keinen Server.'));
   put('counter',t('Case ','Fall ')+(cases.indexOf(current)+1)+' / '+cases.length);
   put('badge',t('Read-only','Nur Lesen')+' · '+tools.length+t(' tools',' Werkzeuge'));
   put('title',current.label[lang]);

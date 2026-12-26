@@ -1,10 +1,14 @@
-**Deutsch** · [English](README.md)
+**[Demo öffnen](https://matesc4.github.io/github-showcase/projects/read-only-mcp-server/index.html?lang=de)** · [Kernlogik](server.mjs) · [Tests](test/stdio.test.mjs) · **Deutsch** · [English](README.md)
 
 # Read-only MCP Server
 
-Ein Supportassistent braucht die aktuelle Version von Aster Log. Darf er sie auch ändern? Dieser lokale Server für das Model Context Protocol (MCP) bietet **zwei Lesewerkzeuge** für sechs erfundene Softwareeinträge. Der mitgelieferte Client versucht, SW-101 von 2.3.1 auf 9.0.0 zu ändern. Der Integrationstest prüft nach der Ablehnung den Eintrag und die Datei.
+*Eigenes Testprojekt · [Offline-Datei](index.html?lang=de) nach dem Herunterladen lokal öffnen.*
 
-![Die Suche zeigt zwei Treffer, die Detailabfrage findet Aster Log und die Änderung wird abgelehnt.](preview.de.svg)
+Was passiert, wenn der Client ein Schreibwerkzeug aufruft, das der Server nicht anbietet? Dieser lokale Server für das Model Context Protocol (MCP) bietet **zwei Lesewerkzeuge** für sechs erfundene Softwareeinträge. Der mitgelieferte Client versucht, SW-101 von 2.3.1 auf 9.0.0 zu ändern. Der Integrationstest prüft nach der Ablehnung den Eintrag und die Datei.
+
+[Der SDK-Test](test/stdio.test.mjs) startet den Server als eigenen Prozess über stdio. Nach der Einrichtung genügt `node demo.mjs de write`. Der Client erhält für `update_software` den Fehler `-32602`. Die Version bleibt 2.3.1. Der Test prüft die Werkzeugauswahl. Benutzerrechte liegen außerhalb des Tests. [GitHub Actions](https://github.com/matesc4/read-only-mcp-server/actions/workflows/ci.yml) prüft beide Sprachen.
+
+![Der Server weist update_software als unbekannt zurück. SW-101 bleibt auf 2.3.1.](preview.de.svg)
 
 ## Offline ausprobieren
 

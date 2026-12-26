@@ -1,10 +1,14 @@
-**English** · [Deutsch](README.de.md)
+**[Open demo](https://matesc4.github.io/github-showcase/projects/read-only-mcp-server/index.html?lang=en)** · [Core logic](server.mjs) · [Tests](test/stdio.test.mjs) · **English** · [Deutsch](README.de.md)
 
 # Read-only MCP Server
 
-A support assistant needs the current version of Aster Log. Can it also change that version? This local Model Context Protocol (MCP) server exposes **two read tools** for six fictional software records. The included client tries to change SW-101 from 2.3.1 to 9.0.0. The integration test checks the record and the file after the rejected call.
+*Personal lab · Download the project and open the [offline file](index.html?lang=en) locally.*
 
-![Search returns two results, lookup finds Aster Log and update is rejected.](preview.svg)
+What happens when a client calls an update tool the server does not offer? This local Model Context Protocol (MCP) server exposes **two read tools** for six fictional software records. The included client tries to change SW-101 from 2.3.1 to 9.0.0. The integration test checks the record and the file after the rejected call.
+
+[The SDK test](test/stdio.test.mjs) starts a separate server over stdio. After setup, run `node demo.mjs en write`. The client receives `-32602` for `update_software`. The version stays at 2.3.1. This checks tool dispatch. User permissions are outside the test. [GitHub Actions](https://github.com/matesc4/read-only-mcp-server/actions/workflows/ci.yml) runs the suite in both languages.
+
+![The server rejects update_software as unknown. SW-101 stays at 2.3.1.](preview.svg)
 
 ## Explore offline
 
